@@ -1,0 +1,560 @@
+/* Spuds styles: extends the lab's base style.css (same colours and layout ideas)
+   and works on top of Bootstrap 5 (grid, navbar, forms, buttons, tabs). */
+
+/* General Styling */
+:root {
+    --navy: #16324f;
+    --blue: #457b9d;
+    --orange: #f4a261;
+    --red: #e76f51;
+    --cream: #fff8ee;
+    --grey-bg: #f5f7fa;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--grey-bg);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation */
+.spuds-nav {
+    background-color: var(--navy);
+    padding: 14px 0;
+}
+
+.spuds-nav .navbar-brand {
+    font-weight: bold;
+    font-size: 26px;
+}
+
+.spuds-nav .navbar-brand span {
+    color: var(--orange);
+}
+
+.spuds-nav .nav-link {
+    color: white;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.spuds-nav .nav-link:hover,
+.spuds-nav .nav-link.active {
+    color: var(--orange);
+}
+
+.cart-badge {
+    background-color: var(--orange);
+    color: var(--navy);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-potato {
+    width: 140px;
+    margin-bottom: 15px;
+    /* Keyframes animation (Lecture 11): loops forever, alternate direction */
+    animation: floaty 3s ease-in-out infinite alternate;
+}
+
+@keyframes floaty {
+    0% { transform: translateY(0) rotate(-4deg); }
+    100% { transform: translateY(-14px) rotate(4deg); }
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: var(--orange);
+    color: var(--navy);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-btn:hover {
+    background-color: #e9b27f;
+    color: var(--navy);
+    transform: scale(1.05);
+}
+
+/* Sections */
+.page-section {
+    padding: 50px 0;
+}
+
+.page-section h2 {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.section-description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Buttons (same look as the base project) */
+.btn-spuds {
+    background-color: var(--navy);
+    color: white;
+    border: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-spuds:hover,
+.btn-spuds:focus {
+    background-color: var(--blue);
+    color: white;
+}
+
+.btn-spuds:active {
+    transform: scale(0.97);
+}
+
+.btn-spuds:disabled {
+    background-color: #9aa5b1;
+}
+
+.btn-orange {
+    background-color: var(--orange);
+    color: var(--navy);
+    border: none;
+    font-weight: bold;
+}
+
+.btn-orange:hover {
+    background-color: #e9b27f;
+    color: var(--navy);
+}
+
+/* Category filter buttons */
+.category-btn {
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    background: white;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background-color: var(--navy);
+    color: white;
+}
+
+/* Menu item card (based on the base trip-card) */
+.menu-card {
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* cards fade in one after another (delay set in JS) */
+    animation: fadeInUp 0.5s ease both;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card img {
+    background-color: var(--cream);
+    height: 150px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.menu-card .card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.menu-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.price {
+    color: var(--red);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.category-tag {
+    display: inline-block;
+    background-color: var(--cream);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeInUp 0.4s ease both;
+}
+
+.placeholder-text {
+    color: #888;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Builder */
+.option-card {
+    display: block;
+    background: white;
+    border: 2px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-3px);
+}
+
+.option-card input {
+    margin-right: 8px;
+}
+
+/* :has() highlights the card whose radio/checkbox is selected */
+.option-card:has(input:checked) {
+    border-color: var(--orange);
+    background-color: var(--cream);
+}
+
+.summary-box {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    padding: 25px;
+    position: sticky;
+    top: 20px;
+}
+
+/* Added by JS when the price changes (Lecture 10: classList, Lecture 11: keyframes) */
+.price-pop {
+    animation: pricePop 0.35s ease;
+}
+
+@keyframes pricePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); color: var(--orange); }
+    100% { transform: scale(1); }
+}
+
+/* Forms (login / signup / profile), based on the base form-card */
+.auth-container {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.form-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    animation: fadeInUp 0.4s ease both;
+}
+
+.form-card h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 0.2rem rgba(69, 123, 157, 0.25);
+}
+
+/* Error Message (same class as the labs) */
+.error {
+    color: #d62828;
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch a {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+/* Cart */
+.cart-line {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    padding: 16px;
+    margin-bottom: 12px;
+    animation: fadeInUp 0.3s ease both;
+}
+
+.qty-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+}
+
+/* Order tracking steps */
+.tracker {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 30px 0;
+}
+
+.tracker::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 8%;
+    right: 8%;
+    height: 4px;
+    background-color: #dde3ea;
+}
+
+.tracker-step {
+    position: relative;
+    text-align: center;
+    flex: 1;
+    color: #999;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.tracker-dot {
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    border-radius: 50%;
+    background-color: #dde3ea;
+    color: white;
+    margin: 0 auto 8px;
+    font-size: 18px;
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+
+.tracker-step.done .tracker-dot {
+    background-color: var(--blue);
+}
+
+.tracker-step.done {
+    color: var(--navy);
+}
+
+.tracker-step.current .tracker-dot {
+    background-color: var(--orange);
+    color: var(--navy);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.7); }
+    70% { box-shadow: 0 0 0 14px rgba(244, 162, 97, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); }
+}
+
+.live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #aaa;
+    margin-right: 6px;
+}
+
+.live-dot.on {
+    background-color: #2a9d8f;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.status-Received { background-color: var(--blue); }
+.status-Preparing { background-color: var(--orange); color: var(--navy); }
+.status-Ready { background-color: #2a9d8f; }
+.status-Completed { background-color: var(--navy); }
+.status-Cancelled { background-color: #999; }
+
+/* Admin dashboard */
+.admin-tabs .nav-link {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.admin-tabs .nav-link.active {
+    color: var(--red);
+}
+
+.table-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.row-new {
+    animation: highlight 2s ease;
+}
+
+@keyframes highlight {
+    0% { background-color: #ffe8cc; }
+    100% { background-color: transparent; }
+}
+
+/* Toast (slides in from the right) */
+#toastHolder {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+}
+
+.spuds-toast {
+    background-color: var(--navy);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.4s ease both, fadeOut 0.5s ease 3s forwards;
+}
+
+@keyframes slideIn {
+    0% { transform: translateX(120%); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+    100% { opacity: 0; }
+}
+
+/* Footer with contact information (Lab 10) */
+footer {
+    background-color: var(--navy);
+    color: white;
+    padding: 25px 0;
+    margin-top: 30px;
+}
+
+footer a {
+    color: var(--orange);
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .tracker-step {
+        font-size: 11px;
+    }
+
+    .tracker-dot {
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+    }
+
+    .tracker::before {
+        top: 16px;
+    }
+}
