@@ -1,13 +1,19 @@
+loadNav().then((user) => {
+  if (user) window.location.href = "index.html";
+});
+
 document.getElementById("signupForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const name = document.getElementById("signupName").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value; // never trim passwords
+  const confirm = document.getElementById("signupConfirm").value;
 
   const nameErr = document.getElementById("nameErr");
   const emailErr = document.getElementById("signupEmailErr");
   const passErr = document.getElementById("signupPassErr");
+  const confirmErr = document.getElementById("confirmErr");
   let valid = true;
 
   if (name.length < 2) {
@@ -27,7 +33,15 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
     valid = false;
   } else passErr.innerText = "";
 
+  if (confirm !== password) {
+    confirmErr.innerText = "Passwords do not match";
+    valid = false;
+  } else confirmErr.innerText = "";
+
   if (!valid) return;
+
+  const signupBtn = document.getElementById("signupBtn");
+  signupBtn.disabled = true;
 
   try {
     const res = await fetch(`${API}/auth/register`, {
@@ -42,12 +56,15 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
 
     if (res.ok) {
       // backend already set the login cookie
-      window.location.href = "home.html";
+      window.location.href = "index.html";
     } else {
-      passErr.innerText = data.message || "Signup failed";
+      // 400 validation error, 409 email already exists
+      showAlert("signupAlert", data.message || "Signup failed");
     }
   } catch (err) {
     console.error(err);
-    passErr.innerText = "Could not connect to server. Is the backend running?";
+    showAlert("signupAlert", "Could not connect to server. Is the backend running?");
+  } finally {
+    signupBtn.disabled = false;
   }
 });
