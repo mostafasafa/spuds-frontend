@@ -35,11 +35,11 @@ All other styling is in `css/style.css` (based on the lab's base styles, includi
    ├── spuds-backend/
    └── spuds-frontend/
    ```
-2. Follow the backend README (install, `.env` with `FRONTEND_DIR=../spuds-frontend`, HTTPS certificate, `npm start`).
-3. Open **https://localhost:5443** in the browser. The backend serves these files over HTTPS, so the page and the API share one secure origin and the `SameSite=Strict` cookie works.
+2. Follow the backend README (install, `.env` with `FRONTEND_DIR=../spuds-frontend`, starter data, `npm start`).
+3. Open **http://localhost:5000** in the browser. The backend serves these files, so the page and the API share one origin and the `SameSite=Strict` login cookie works.
 4. Log in with the admin account from the backend `.env`, or sign up as a new customer.
 
-Opening the HTML files directly (or with Live Server) is not supported, because the secure login cookie is only sent to the HTTPS origin.
+Opening the HTML files directly (or with Live Server) is not supported, because the login cookie is only sent to the backend's origin.
 
 ## Folder structure
 

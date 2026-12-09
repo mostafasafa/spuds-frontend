@@ -1,4 +1,4 @@
-// The frontend is served by the backend's HTTPS server (https://localhost:5443),
+// The frontend is served by the backend server (http://localhost:5000),
 // so the API is on the SAME origin as the page.
 // Same origin = the SameSite=Strict login cookie is always sent.
 const API = `${window.location.origin}/api/v1`;
