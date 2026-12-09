@@ -26,7 +26,12 @@ function handleAuthError(result) {
 
 /* ---------- Orders ---------- */
 
-async function loadOrders(highlightId) {
+// Remembered from the last load, so the auto-refresh only redraws the table when
+// something changed (otherwise the admin's choice in a status dropdown would be reset)
+let lastOrdersKey = '';
+let newestOrderId = 0;
+
+async function loadOrders(fromAutoRefresh = false) {
   const status = document.getElementById('statusFilter').value;
   const result = await apiRequest(`/orders${status ? `?status=${encodeURIComponent(status)}` : ''}`);
   if (handleAuthError(result)) return;
@@ -38,12 +43,32 @@ async function loadOrders(highlightId) {
     return;
   }
 
-  if (result.data.data.length === 0) {
+  const orders = result.data.data;
+
+  // e.g. "3:Received,2:Preparing,1:Completed"
+  const ordersKey = orders.map((order) => `${order.ID}:${order.STATUS}`).join(',');
+  if (fromAutoRefresh && ordersKey === lastOrdersKey) return; // nothing changed
+  lastOrdersKey = ordersKey;
+
+  // The highest ID is the newest order. A higher ID than last time = a new order arrived.
+  let highestId = 0;
+  for (const order of orders) {
+    if (order.ID > highestId) highestId = order.ID;
+  }
+
+  let highlightId = null;
+  if (fromAutoRefresh && highestId > newestOrderId) {
+    highlightId = highestId;
+    showToast(`New order #${highestId} received`);
+  }
+  if (highestId > newestOrderId) newestOrderId = highestId;
+
+  if (orders.length === 0) {
     body.innerHTML = '<tr><td colspan="7" class="placeholder-text">No orders.</td></tr>';
     return;
   }
 
-  body.innerHTML = result.data.data.map((order) => {
+  body.innerHTML = orders.map((order) => {
     const options = NEXT_STATUSES[order.STATUS]
       .map((next) => `<option value="${next}">${next}</option>`).join('');
 
@@ -319,36 +344,26 @@ document.getElementById('usersBody').addEventListener('click', async (e) => {
   }
 });
 
-/* ---------- Live updates (WebSocket) ---------- */
+/* ---------- Auto-refresh (polling) ---------- */
+
+const REFRESH_MS = 5000; // 5 seconds
 
 function setLive(isOn, text) {
   document.getElementById('liveDot').classList.toggle('on', isOn);
   document.getElementById('liveText').textContent = text;
 }
 
-function connectLiveUpdates() {
-  const socket = new WebSocket(WS_URL);
+// Every 5 seconds, ask the server for the order list again (HTTP GET),
+// so new orders and status changes appear without pressing refresh
+async function autoRefreshOrders() {
+  try {
+    await loadOrders(true);
+    setLive(true, 'Auto-refresh every 5 seconds');
+  } catch (err) {
+    setLive(false, 'Cannot reach the server, retrying...');
+  }
 
-  socket.addEventListener('open', () => setLive(true, 'Live updates on'));
-
-  socket.addEventListener('message', (event) => {
-    const message = JSON.parse(event.data);
-
-    // A customer placed an order: show it straight away, without refreshing
-    if (message.type === 'newOrder') {
-      showToast(`New ${message.orderType} order #${message.orderId} (${money(message.total)})`);
-      loadOrders(message.orderId);
-    }
-
-    if (message.type === 'orderStatus') {
-      loadOrders();
-    }
-  });
-
-  socket.addEventListener('close', () => {
-    setLive(false, 'Live updates off, reconnecting...');
-    setTimeout(connectLiveUpdates, 5000);
-  });
+  setTimeout(autoRefreshOrders, REFRESH_MS);
 }
 
 async function init() {
@@ -357,7 +372,8 @@ async function init() {
 
   try {
     await Promise.all([loadOrders(), loadMenuItems(), loadToppings(), loadUsers()]);
-    connectLiveUpdates();
+    setLive(true, 'Auto-refresh every 5 seconds');
+    setTimeout(autoRefreshOrders, REFRESH_MS);
   } catch (err) {
     showAlert('adminAlert', 'Cannot connect to server. Is the backend running?');
   }

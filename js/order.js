@@ -1,12 +1,15 @@
-// Order confirmation and live tracking.
-// The status is loaded once with fetch (HTTP), then kept up to date with a
-// WebSocket: the server pushes a message when the admin changes the status.
+// Order confirmation and tracking.
+// The order is loaded with fetch (HTTP GET), then the page asks the server for the
+// latest status again every 5 seconds (polling with setTimeout), so the tracker
+// moves on by itself when the admin changes the status.
 
 const STEPS = ['Received', 'Preparing', 'Ready', 'Completed'];
+const REFRESH_MS = 5000; // 5 seconds
 let orderId = null;
-let socket = null;
+let currentStatus = null;
 
 function showStatus(status) {
+  currentStatus = status;
   const badge = document.getElementById('statusBadge');
   badge.textContent = status;
   badge.className = `status-badge status-${status}`;
@@ -53,26 +56,34 @@ function setLive(isOn, text) {
   document.getElementById('liveText').textContent = text;
 }
 
-// WebSocket (wss://): opened with the same HttpOnly cookie, checked by the server
-function connectLiveUpdates() {
-  socket = new WebSocket(WS_URL);
+// Polling: ask the server for this order again, and update the page if the status changed.
+// It stops once the order is Completed or Cancelled, because the status cannot change any more.
+async function refreshStatus() {
+  try {
+    const result = await apiRequest(`/orders/${orderId}`);
 
-  socket.addEventListener('open', () => setLive(true, 'Live updates on'));
-
-  socket.addEventListener('message', (event) => {
-    const message = JSON.parse(event.data);
-
-    if (message.type === 'orderStatus' && message.orderId === orderId) {
-      showStatus(message.status);
-      showToast(`Your order is now: ${message.status}`);
+    if (result.status === 401) {
+      // Session expired
+      window.location.href = `login.html?next=${encodeURIComponent('order.html?id=' + orderId)}`;
+      return;
     }
-  });
 
-  // If the connection drops, try again after 5 seconds
-  socket.addEventListener('close', () => {
-    setLive(false, 'Live updates off, reconnecting...');
-    setTimeout(connectLiveUpdates, 5000);
-  });
+    if (result.ok && result.data.data.status !== currentStatus) {
+      showStatus(result.data.data.status);
+      showToast(`Your order is now: ${currentStatus}`);
+    }
+
+    setLive(true, 'Auto-refresh every 5 seconds');
+  } catch (err) {
+    setLive(false, 'Cannot reach the server, retrying...');
+  }
+
+  if (currentStatus === 'Completed' || currentStatus === 'Cancelled') {
+    setLive(false, 'Order finished');
+    return;
+  }
+
+  setTimeout(refreshStatus, REFRESH_MS);
 }
 
 async function init() {
@@ -104,7 +115,12 @@ async function init() {
       showAlert('orderAlert', `Thank you! Your order #${orderId} has been placed.`, 'success');
     }
 
-    connectLiveUpdates();
+    if (currentStatus === 'Completed' || currentStatus === 'Cancelled') {
+      setLive(false, 'Order finished');
+    } else {
+      setLive(true, 'Auto-refresh every 5 seconds');
+      setTimeout(refreshStatus, REFRESH_MS);
+    }
   } catch (err) {
     showAlert('orderAlert', 'Cannot connect to server. Is the backend running?');
   }

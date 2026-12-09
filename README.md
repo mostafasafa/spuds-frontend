@@ -1,8 +1,8 @@
 # Spuds Frontend
 
-Spuds is a food-ordering website for a single baked-potato restaurant. Guests can browse the menu and create an account. Customers can build their own loaded potato with a live price, manage a cart, place pickup or delivery orders, track each order live, see their order history and update their profile. Admins use a dashboard to manage orders, menu items, toppings and user accounts, and new orders appear on the dashboard instantly.
+Spuds is a food-ordering website for a single baked-potato restaurant. Guests can browse the menu and create an account. Customers can build their own loaded potato with a live price, manage a cart, place pickup or delivery orders, track each order (the status refreshes automatically every 5 seconds), see their order history and update their profile. Admins use a dashboard to manage orders, menu items, toppings and user accounts, and new orders appear on the dashboard automatically.
 
-This repository is the **frontend**, written in HTML, CSS and plain JavaScript (Fetch API and the browser's built-in WebSocket). It talks to the Spuds backend REST API using JSON only, and never connects to the database directly. The login session is an HttpOnly cookie set by the backend, so this code never reads or stores the token.
+This repository is the **frontend**, written in HTML, CSS and plain JavaScript (Fetch API). It talks to the Spuds backend REST API using JSON only, and never connects to the database directly. The login session is an HttpOnly cookie set by the backend, so this code never reads or stores the token.
 
 Backend repository: `spuds-backend` (link in the project report).
 
@@ -22,7 +22,7 @@ All other styling is in `css/style.css` (based on the lab's base styles, includi
 | `signup.html`, `login.html` | Public | Register, login, invalid login |
 | `build.html` | Customer | Build your own potato (live price), add to cart |
 | `cart.html` | Customer | View / edit cart, place order |
-| `order.html` | Customer (own) or admin | Order confirmation and live tracking |
+| `order.html` | Customer (own) or admin | Order confirmation and tracking (auto-refresh) |
 | `orders.html` | Customer | Order history |
 | `profile.html` | Customer | Update profile, logout |
 | `admin.html` | Admin | Manage orders, menu, toppings and users |
@@ -36,7 +36,7 @@ All other styling is in `css/style.css` (based on the lab's base styles, includi
    └── spuds-frontend/
    ```
 2. Follow the backend README (install, `.env` with `FRONTEND_DIR=../spuds-frontend`, HTTPS certificate, `npm start`).
-3. Open **https://localhost:5443** in the browser. The backend serves these files over HTTPS, so the page, the API and the WebSocket (`wss://localhost:5443/ws`) share one secure origin and the `SameSite=Strict` cookie works.
+3. Open **https://localhost:5443** in the browser. The backend serves these files over HTTPS, so the page and the API share one secure origin and the `SameSite=Strict` cookie works.
 4. Log in with the admin account from the backend `.env`, or sign up as a new customer.
 
 Opening the HTML files directly (or with Live Server) is not supported, because the secure login cookie is only sent to the HTTPS origin.
@@ -46,7 +46,7 @@ Opening the HTML files directly (or with Live Server) is not supported, because 
 ```
 *.html              one file per page
 css/style.css       custom styles and animations
-js/config.js        API and WebSocket URLs, escaping and money helpers
+js/config.js        API URL, escaping and money helpers
 js/api.js           API service: fetch with JSON + cookies, login guard, alerts
 js/cartStore.js     cart kept in localStorage until the order is placed
 js/nav.js           navbar for guests, customers and admins
