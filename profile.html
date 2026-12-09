@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spuds: order baked potatoes online, build your own and track your order live.">
+  <title>Spuds | Profile</title>
+  <!-- Bootstrap 5 (allowed 3rd-party UI library, listed in README) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation (built by js/nav.js for guests, customers and admins) -->
+<nav class="navbar navbar-expand-lg navbar-dark spuds-nav" id="mainNav"></nav>
+
+<main>
+
+<div class="auth-container">
+  <form id="profileForm" class="form-card" novalidate>
+    <h2>My Profile</h2>
+    <div id="profileAlert"></div>
+
+    <div class="form-group">
+      <label for="profileEmail">Email</label>
+      <input type="email" id="profileEmail" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+      <label for="profileName">Name</label>
+      <input type="text" id="profileName" class="form-control" maxlength="50" required />
+      <span class="error" id="profileNameErr"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="profilePhone">Phone</label>
+      <input type="tel" id="profilePhone" class="form-control" maxlength="20" />
+      <span class="error" id="profilePhoneErr"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="profileAddress">Delivery address</label>
+      <textarea id="profileAddress" class="form-control" rows="2" maxlength="255"></textarea>
+      <span class="error" id="profileAddressErr"></span>
+    </div>
+
+    <button type="submit" class="btn btn-spuds w-100 py-2" id="profileBtn">Save changes</button>
+    <p class="switch"><a href="orders.html">View my orders</a></p>
+  </form>
+</div>
+</main>
+
+<!-- Footer with contact information -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <p class="mb-0">&copy; 2026 Spuds. Baked fresh in Cairo.</p>
+    <p class="mb-0">Call 0100 000 0000 &middot; <a href="mailto:hello@spuds.com">hello@spuds.com</a> &middot; 12 Tahrir St, Cairo</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cartStore.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

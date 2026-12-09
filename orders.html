@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spuds: order baked potatoes online, build your own and track your order live.">
+  <title>Spuds | My Orders</title>
+  <!-- Bootstrap 5 (allowed 3rd-party UI library, listed in README) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation (built by js/nav.js for guests, customers and admins) -->
+<nav class="navbar navbar-expand-lg navbar-dark spuds-nav" id="mainNav"></nav>
+
+<main>
+
+<section class="page-section">
+  <div class="container">
+    <h2>My Orders</h2>
+    <p class="section-description">Your previous orders and their status.</p>
+    <div id="ordersAlert"></div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr><th>Order</th><th>Date</th><th>Type</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="7" class="placeholder-text">Loading your orders...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer with contact information -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <p class="mb-0">&copy; 2026 Spuds. Baked fresh in Cairo.</p>
+    <p class="mb-0">Call 0100 000 0000 &middot; <a href="mailto:hello@spuds.com">hello@spuds.com</a> &middot; 12 Tahrir St, Cairo</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cartStore.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

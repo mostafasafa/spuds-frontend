@@ -1,69 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Travel Agency | Explore the World</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spuds: order baked potatoes online, build your own and track your order live.">
+  <title>Spuds | Baked Potatoes, Your Way</title>
+  <!-- Bootstrap 5 (allowed 3rd-party UI library, listed in README) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <h2>Travel<span>Agency</span></h2>
-        <div class="nav-links">
-            <a href="#trips">Explore Trips</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html">Sign Up</a>
-            <a href="home.html">My Account</a>
-        </div>
-    </nav>
+<!-- Navigation (built by js/nav.js for guests, customers and admins) -->
+<nav class="navbar navbar-expand-lg navbar-dark spuds-nav" id="mainNav"></nav>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <h1>Discover Your Next Adventure</h1>
+<main>
 
-        <p>
-            Explore amazing destinations and find your perfect trip.
-        </p>
+<!-- Hero Section -->
+<header class="hero">
+  <img src="images/spud.svg" alt="A baked potato" class="hero-potato">
+  <h1>Baked Potatoes, Loaded Your Way</h1>
+  <p>Pick a spud, pile on your favourite toppings and track your order live.</p>
+  <a href="build.html" class="hero-btn">Build your spud</a>
+</header>
 
-        <a href="#trips" class="hero-btn">Explore Now</a>
-    </header>
+<!-- Menu -->
+<section class="page-section" id="menu">
+  <div class="container">
+    <div class="text-center">
+      <h2>Our Menu</h2>
+      <p class="section-description">Loaded potatoes, sides, drinks and desserts.</p>
+    </div>
 
-    <!-- Available Trips -->
-    <section id="trips" class="trips-section">
+    <!-- Search and category filter -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6">
+        <label for="menuSearch" class="visually-hidden">Search the menu</label>
+        <input type="search" id="menuSearch" class="form-control" placeholder="Search the menu, e.g. beef" maxlength="50">
+      </div>
+    </div>
 
-        <h2>Our Available Trips</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="categoryButtons">
+      <button class="category-btn active" data-category="">All</button>
+      <button class="category-btn" data-category="potato">Potatoes</button>
+      <button class="category-btn" data-category="side">Sides</button>
+      <button class="category-btn" data-category="drink">Drinks</button>
+      <button class="category-btn" data-category="dessert">Desserts</button>
+    </div>
 
-        <p class="section-description">
-            Browse our destinations and start planning your next journey.
-        </p>
+    <div id="menuAlert"></div>
 
-        <button onclick="getTrips()">View Available Trips</button>
+    <!-- Menu items are added here by js/menu.js -->
+    <div class="row g-4" id="menuGrid">
+      <p class="placeholder-text">Loading the menu...</p>
+    </div>
+  </div>
+</section>
+</main>
 
-        <!-- Trips will be displayed here -->
-        <div id="result" class="trips-container">
+<!-- Footer with contact information -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <p class="mb-0">&copy; 2026 Spuds. Baked fresh in Cairo.</p>
+    <p class="mb-0">Call 0100 000 0000 &middot; <a href="mailto:hello@spuds.com">hello@spuds.com</a> &middot; 12 Tahrir St, Cairo</p>
+  </div>
+</footer>
 
-            <p class="placeholder">
-                Click "View Available Trips" to explore our destinations.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Travel Agency. All rights reserved.</p>
-    </footer>
-
-    <script src="config.js"></script>
-    <script src="script.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cartStore.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>
