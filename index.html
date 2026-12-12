@@ -25,6 +25,21 @@
   <a href="build.html" class="hero-btn">Build your spud</a>
 </header>
 
+<!-- Bonus: countdown to Avengers: Doomsday in Egypt (time calculated by the server) -->
+<section class="countdown-section" id="countdown" aria-live="polite">
+  <div class="container text-center">
+    <p class="countdown-label" id="countdownLabel">Coming soon to cinemas</p>
+    <h2 class="countdown-title" id="countdownTitle">Avengers: Doomsday</h2>
+    <div class="countdown-grid">
+      <div class="countdown-box"><span id="cdDays">--</span><small>Days</small></div>
+      <div class="countdown-box"><span id="cdHours">--</span><small>Hours</small></div>
+      <div class="countdown-box"><span id="cdMinutes">--</span><small>Minutes</small></div>
+      <div class="countdown-box"><span id="cdSeconds">--</span><small>Seconds</small></div>
+    </div>
+    <p class="countdown-note" id="countdownNote">Loading the release date...</p>
+  </div>
+</section>
+
 <!-- Menu -->
 <section class="page-section" id="menu">
   <div class="container">
@@ -74,5 +89,6 @@
 <script src="js/cartStore.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/countdown.js"></script>
 </body>
 </html>

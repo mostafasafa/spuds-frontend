@@ -18,7 +18,7 @@ All other styling is in `css/style.css` (based on the lab's base styles, includi
 
 | Page | Access | Use cases |
 |---|---|---|
-| `index.html` | Public | Browse menu, search and filter, add to cart |
+| `index.html` | Public | Browse menu, search and filter, add to cart, countdown to *Avengers: Doomsday* in Egypt (bonus) |
 | `signup.html`, `login.html` | Public | Register, login, invalid login |
 | `build.html` | Customer | Build your own potato (live price), add to cart |
 | `cart.html` | Customer | View / edit cart, place order |
@@ -50,6 +50,8 @@ js/config.js        API URL, escaping and money helpers
 js/api.js           API service: fetch with JSON + cookies, login guard, alerts
 js/cartStore.js     cart kept in localStorage until the order is placed
 js/nav.js           navbar for guests, customers and admins
+js/countdown.js     bonus: release countdown; time left comes from the server,
+                    counted down with performance.now() (not the device clock)
 js/<page>.js        logic for each page
 images/             SVG food illustrations
 ```
